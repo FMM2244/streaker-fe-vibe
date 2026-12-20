@@ -1,16 +1,55 @@
-# React + Vite
+# Streaker frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React and Vite frontend for Streaker, using the supplied color palettes and
+the existing DM Sans and DM Serif Display fonts.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+Open the URL printed by Vite. Run `npm run lint` to check the source and
+`npm run build` to create a production bundle in `dist/`. No automated test
+script is configured.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Routes
 
-## Expanding the Oxlint configuration
+| Path | Page |
+| --- | --- |
+| `/` | Redirects to `/dashboard` |
+| `/dashboard` | Overview |
+| `/habits` | Habits |
+| `/planner` | Planner |
+| `/progress` | Progress |
+| `/settings` | Settings |
+| Other paths | Not found |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Vite serves the application for direct route requests in development and
+preview. Production hosting must also rewrite unknown paths to `index.html`
+so that React Router can handle direct navigation and refreshes.
+
+The desktop sidebar preference is stored in localStorage; it remains usable
+for the current session if browser storage is unavailable.
+
+## Backend dependencies
+
+No backend implementation, API contract, database schema or authentication
+mechanism exists in this repository. The neighboring `streaker-be` repository
+available during implementation contains only a README and license. No API
+endpoints have been invented or integrated. Until the relevant services are
+provided, habit management, task planning, progress history, and account
+settings show unavailable states rather than fabricated records.
+
+Authentication, habit creation and completion, persistent tracking, streak
+calculations, analytics, and Google integrations require verified backend
+endpoints and their schemas. Authentication and protected routes were not
+present in the existing frontend.
+
+## Design reference
+
+The supplied Figma Make link returned HTTP 403 during implementation and no
+exported screens or design documentation were found. The existing typography
+and the colors from `1.png` and `2.png` were preserved, but the screens could
+not be compared with the Figma reference.

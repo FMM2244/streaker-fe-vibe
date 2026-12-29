@@ -6,11 +6,12 @@ export default function MobileDrawer({ onClose }) {
   useEffect(() => {
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    const desktop = window.matchMedia('(min-width: 1101px)')
+    const desktop = window.matchMedia('(width > 1100px)')
     function handleResize(event) {
       if (event.matches) onClose()
     }
     desktop.addEventListener('change', handleResize)
+    if (desktop.matches) onClose()
     return () => {
       document.body.style.overflow = previousOverflow
       desktop.removeEventListener('change', handleResize)

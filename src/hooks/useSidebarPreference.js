@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const storageKey = 'streaker-sidebar-collapsed'
 
@@ -11,16 +11,16 @@ export default function useSidebarPreference() {
     }
   })
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(storageKey, String(collapsed))
+    } catch {
+      // The sidebar remains usable when storage is unavailable.
+    }
+  }, [collapsed])
+
   function toggleCollapsed() {
-    setCollapsed(previous => {
-      const next = !previous
-      try {
-        localStorage.setItem(storageKey, String(next))
-      } catch {
-        // The sidebar remains usable when storage is unavailable.
-      }
-      return next
-    })
+    setCollapsed(previous => !previous)
   }
 
   return [collapsed, toggleCollapsed]

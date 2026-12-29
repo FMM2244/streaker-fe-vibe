@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
+import { matchPath, Outlet, useLocation } from 'react-router-dom'
 import Icon from '../components/Icon'
 import MobileDrawer from '../components/navigation/MobileDrawer'
 import Sidebar from '../components/navigation/Sidebar'
@@ -11,7 +11,7 @@ export default function AppLayout() {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const closeDrawer = useCallback(() => setDrawerOpen(false), [])
   const { pathname } = useLocation()
-  const currentPage = [...navigation, settingsLink].find(item => item.to === pathname)?.label || 'Page not found'
+  const currentPage = [...navigation, settingsLink].find(item => matchPath(item.to, pathname))?.label || 'Page not found'
 
   return (
     <div className="app-shell">

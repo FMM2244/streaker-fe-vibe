@@ -1,19 +1,23 @@
-import { Link, NavLink } from 'react-router-dom'
+import { Link, matchPath, useLocation } from 'react-router-dom'
 import Icon from '../Icon'
 import { navigation, settingsLink } from './navigation'
 
 function NavigationItem({ item, collapsed, onNavigate }) {
+  const { pathname } = useLocation()
+  const isActive = Boolean(matchPath(item.to, pathname))
+
   return (
-    <NavLink
+    <Link
       to={item.to}
       onClick={onNavigate}
       title={collapsed ? item.label : undefined}
       aria-label={collapsed ? item.label : undefined}
-      className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}
+      aria-current={isActive ? 'page' : undefined}
+      className={`nav-item${isActive ? ' active' : ''}`}
     >
       <Icon name={item.icon} />
       {!collapsed && <span>{item.label}</span>}
-    </NavLink>
+    </Link>
   )
 }
 
